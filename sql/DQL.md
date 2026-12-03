@@ -104,23 +104,47 @@ ON p.passenger_id = b.passenger_id
    3 | 12951    | PNR1004 | Kabir | 2600.00
 ```
 
-#### B.1 LEFT JOIN
+#### B.2 LEFT JOIN
 
 ```sql
 -- All the records from left table (used with FROM) are included. If any record matches in the right table it is included otherwise null is recorded. A record in the left table may match with multiple entries in right table.
 
-SELECT p.passenger_id AS pid, b.train_no, b.pnr, p.name, b.fare
-FROM passesnger AS p
-INNER JOIN booking AS b
+SELECT p.passenger_id AS id, p.name, b.pnr, b.train_no, b.from_stn, b.to_stn
+FROM passenger AS p
+LEFT JOIN booking AS b
 ON p.passenger_id = b.passenger_id
 
 /*
- pid | train_no |   pnr   | name  |  fare   
------+----------+---------+-------+---------
-   1 | 12951    | PNR1001 | Aarav | 3200.00
-   1 | 12953    | PNR1002 | Aarav | 2900.00
-   2 | 12909    | PNR1003 | Diya  | 1800.00
-   3 | 12951    | PNR1004 | Kabir | 2600.00
+ id | name  |   pnr   | train_no | from_stn | to_stn 
+----+-------+---------+----------+----------+--------
+  1 | Aarav | PNR1001 | 12951    | BCT      | NDLS
+  1 | Aarav | PNR1002 | 12953    | ST       | NZM
+  2 | Diya  | PNR1003 | 12909    | BDTS     | NZM
+  3 | Kabir | PNR1004 | 12951    | BRC      | NDLS
+  5 | Rohan |         |          |          | 
+  4 | Meera |         |          |          | 
+
+*/
+```
+
+#### B.3 RIGHT JOIN
+
+```sql
+-- Same as LEFT JOIN. Order of the table is important for both left & right joins.
+
+SELECT b.passenger_id AS id, p.name, b.train_no, b.pnr, b.from_stn, b.to_stn
+FROM passenger AS p
+RIGHT JOIN booking AS b
+ON p.passenger_id = b.passenger_id
+
+/*
+ id | name  | train_no |   pnr   | from_stn | to_stn 
+----+-------+----------+---------+----------+--------
+  1 | Aarav | 12951    | PNR1001 | BCT      | NDLS
+  1 | Aarav | 12953    | PNR1002 | ST       | NZM
+  2 | Diya  | 12909    | PNR1003 | BDTS     | NZM
+  3 | Kabir | 12951    | PNR1004 | BRC      | NDLS
+  9 |       | 12953    | PNR1005 | BCT      | KOTA
 
 */
 ```
