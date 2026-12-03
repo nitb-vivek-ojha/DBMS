@@ -148,3 +148,69 @@ ON p.passenger_id = b.passenger_id
 
 */
 ```
+
+#### B.4 FULL OUTER JOIN
+
+```sql
+-- Records from both tables are included. If the record matches on the join condition they are combined into one row. Where a row has no match in the other table, it still appears, and the missing side is filled with NULL.
+
+SELECT p.passenger_id, p.name, b.train_no, b.pnr, b.from_stn, b.to_stn
+FROM passenger AS p
+FULL OUTER JOIN booking AS b
+ON p.passenger_id = b.passenger_id
+
+/*
+ passenger_id | name  | train_no |   pnr   | from_stn | to_stn 
+--------------+-------+----------+---------+----------+--------
+            1 | Aarav | 12951    | PNR1001 | BCT      | NDLS
+            1 | Aarav | 12953    | PNR1002 | ST       | NZM
+            2 | Diya  | 12909    | PNR1003 | BDTS     | NZM
+            3 | Kabir | 12951    | PNR1004 | BRC      | NDLS
+              |       | 12953    | PNR1005 | BCT      | KOTA
+            5 | Rohan |          |         |          | 
+            4 | Meera |          |         |          | 
+
+*/
+```
+
+#### B.5 SELF JOIN
+
+```sql
+-- You use this join when rows in a table point to other rows in the same table. This is an inner join.
+
+/*
+CREATE TABLE Employees (
+    emp_id     INT PRIMARY KEY,
+    name       VARCHAR(50) NOT NULL,
+    manager_id INT NULL,
+    FOREIGN KEY (manager_id) REFERENCES Employees(emp_id)
+);
+
+INSERT INTO Employees (emp_id, name, manager_id) VALUES
+(1, 'Asha',  NULL),
+(2, 'Ravi',  1),
+(3, 'Meena', 1),
+(4, 'Kiran', 2);
+
+ emp_id | name  | manager_id 
+--------+-------+------------
+      1 | Asha  |           
+      2 | Ravi  |          1
+      3 | Meena |          1
+      4 | Kiran |          2
+*/
+
+SELECT e.name AS employee, m.name AS manager
+FROM Employees e
+JOIN Employees m
+  ON e.manager_id = m.emp_id;
+
+/*
+ employee | manager 
+----------+---------
+ Ravi     | Asha
+ Meena    | Asha
+ Kiran    | Ravi
+
+*/
+```
