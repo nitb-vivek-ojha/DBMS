@@ -33,6 +33,23 @@ LIMIT 1;
 ```
 
 ### B. JOINS
+> To apply join the two table should typically share a logical relationship (Primary key - Foreign key) though it is not mandatory. The data types of the columns being compared should be compatible and if the names of both the columns are same then alias must be used.
+
+> ON vs WHERE
+```sql
+SELECT * -- Keeps all employees; only HR matches get a dept_name
+FROM employees AS e
+LEFT JOIN department AS d
+ON e.dept_id = d.dept_id AND d.dept_name = "HR"
+
+
+SELECT * -- Keeps only HR employees (behaves like an INNER JOIN)
+FROM employees AS e
+LEFT JOIN department AS d
+ON e.dept_id = d.dept_id
+WHERE d.dept_name = "HR"
+```
+
 
 ```sql
 CREATE TABLE passenger (
@@ -213,4 +230,24 @@ JOIN Employees m
  Kiran    | Ravi
 
 */
+```
+
+#### B.6 CROSS JOIN
+
+```SQL
+-- Combines every record with every other record (cartesian product)
+
+SELECT *
+FROM Employees AS e
+CROSS JOIN Employees AS d
+LIMIT 6;
+
+ emp_id | name | manager_id | emp_id | name  | manager_id 
+--------+------+------------+--------+-------+------------
+      1 | Asha |            |      1 | Asha  |           
+      1 | Asha |            |      2 | Ravi  |          1
+      1 | Asha |            |      3 | Meena |          1
+      1 | Asha |            |      4 | Kiran |          2
+      2 | Ravi |          1 |      1 | Asha  |           
+      2 | Ravi |          1 |      2 | Ravi  |          1
 ```
